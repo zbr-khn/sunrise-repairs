@@ -20,26 +20,10 @@ body {
   margin: 0;
   min-height: 100svh;
   min-height: 100dvh;
-  background-color: transparent;
+  background-color: var(--bg-page);
   color: var(--ink-primary);
   overscroll-behavior: none;
   text-rendering: optimizeLegibility;
-}
-
-/* Fixed ambient mesh backdrop layered above html ground and below #root glass panels */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-color: var(--bg-page);
-  background-image:
-    radial-gradient(38rem 30rem at 8% 10%, var(--glow-sky), transparent 62%),
-    radial-gradient(34rem 28rem at 92% 14%, var(--glow-coral), transparent 58%),
-    radial-gradient(38rem 30rem at 76% 86%, var(--glow-lime), transparent 60%),
-    radial-gradient(30rem 26rem at 14% 84%, rgba(56, 189, 248, 0.34), transparent 62%),
-    radial-gradient(24rem 20rem at 54% 48%, rgba(255, 138, 91, 0.2), transparent 64%);
 }
 
 #root {
@@ -47,8 +31,6 @@ body::before {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  position: relative;
-  z-index: 1;
 }
 
 /* Native inputs at 16px minimum to prevent iOS Safari focus zoom */
@@ -122,7 +104,7 @@ legend {
 
 /* Instant, zero-animation focus ring for keyboard users */
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--neon);
   outline-offset: 2px;
 }
 
@@ -136,10 +118,10 @@ legend {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   z-index: 100;
-  background: var(--accent);
-  color: #ffffff;
+  background: var(--neon);
+  color: var(--black);
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
   border-radius: var(--r-sm);
 }
@@ -153,14 +135,13 @@ legend {
   padding: var(--s-3) var(--s-4);
   overflow: visible;
   clip: auto;
-  outline: 2px solid var(--ink-primary);
+  outline: 2px solid var(--black);
   outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--neon);
 }
 
 /* Shared button primitives */
 .btn {
-  position: relative;
-  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -168,14 +149,15 @@ legend {
   min-height: var(--tap-min);
   padding: 0 var(--s-5);
   border-radius: var(--r-md);
-  border: 1px solid transparent;
+  border: 1.5px solid var(--neon);
   font-size: var(--text-base);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
   transition: transform var(--dur-press) var(--ease-out),
     background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
     border-color var(--dur-fast) var(--ease-out),
     box-shadow var(--dur-fast) var(--ease-out),
     opacity var(--dur-fast) var(--ease-out);
@@ -186,37 +168,20 @@ legend {
 }
 
 .btn:disabled {
-  opacity: 0.65;
+  opacity: 0.6;
   cursor: not-allowed;
 }
 
 .btn--primary {
-  background: var(--accent);
-  color: #ffffff;
-  box-shadow: var(--shadow-cta);
-}
-
-/* Subtle diagonal sheen sweep on desktop hover only */
-.btn--primary::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    115deg,
-    transparent 20%,
-    rgba(255, 255, 255, 0.24) 50%,
-    transparent 80%
-  );
-  transform: translateX(-115%);
-  transition: transform 420ms var(--ease-out);
-  pointer-events: none;
+  background: var(--neon);
+  color: var(--black);
+  border-color: var(--neon);
 }
 
 .btn--secondary {
-  background: var(--bg-glass-strong);
-  color: var(--ink-primary);
+  background: var(--black);
+  color: var(--neon);
   border-color: var(--border-strong);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .btn--block {
@@ -231,29 +196,28 @@ legend {
 
 @media (hover: hover) and (pointer: fine) {
   .btn--primary:hover:not(:disabled) {
-    background: var(--accent-hover);
-    transform: translateY(-1px);
-    box-shadow: 0 14px 28px -12px rgba(0, 71, 255, 0.6);
-  }
-
-  .btn--primary:hover:not(:disabled)::before {
-    transform: translateX(115%);
+    transform: translateY(-2px);
+    box-shadow: 0 0 0 2px var(--black), 0 0 0 3.5px var(--neon);
   }
 
   .btn--secondary:hover:not(:disabled) {
-    background: #ffffff;
-    border-color: var(--accent-border);
+    background: var(--neon);
+    color: var(--black);
+    border-color: var(--neon);
     transform: translateY(-1px);
-    box-shadow: 0 8px 18px -12px rgba(13, 17, 23, 0.25);
   }
 }
 
+.btn--primary:focus-visible {
+  outline: 2px solid var(--neon);
+  outline-offset: 3px;
+}
+
 .btn--primary:active:not(:disabled) {
-  background: var(--accent-active);
   transform: scale(0.97);
 }
 
-/* Frosted Header */
+/* Header */
 .site-header {
   position: fixed;
   top: 0;
@@ -261,17 +225,10 @@ legend {
   right: 0;
   z-index: 30;
   background: var(--bg-glass-header);
-  -webkit-backdrop-filter: var(--blur-header);
-  backdrop-filter: var(--blur-header);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow: 0 1px 0 rgba(13, 17, 23, 0.06);
+  -webkit-backdrop-filter: var(--blur-chrome);
+  backdrop-filter: var(--blur-chrome);
+  border-bottom: 1px solid var(--border);
   padding-top: env(safe-area-inset-top, 0px);
-}
-
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .site-header {
-    background: rgba(242, 245, 251, 0.96);
-  }
 }
 
 .site-header__inner {
@@ -291,7 +248,7 @@ legend {
   gap: var(--s-2);
   min-height: var(--tap-min);
   text-decoration: none;
-  color: var(--ink-primary);
+  color: var(--neon);
   font-weight: 700;
   font-size: var(--text-base);
   letter-spacing: -0.02em;
@@ -307,7 +264,7 @@ legend {
 
 @media (hover: hover) and (pointer: fine) {
   .brand-link:hover .brand-mark {
-    transform: scale(1.07) rotate(-4deg);
+    transform: scale(1.07) rotate(-6deg);
   }
 }
 
@@ -318,12 +275,11 @@ legend {
   padding: 5px 10px;
   border-radius: 999px;
   background: var(--bg-glass);
-  border: 1px solid var(--border-glass);
+  border: 1px solid var(--border);
   font-size: var(--text-xs);
   font-weight: 600;
   color: var(--ink-secondary);
   white-space: nowrap;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .header-location::before {
@@ -331,8 +287,7 @@ legend {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--pop-lime);
-  box-shadow: 0 0 0 1px rgba(13, 17, 23, 0.28);
+  background: var(--neon);
   flex-shrink: 0;
 }
 
@@ -348,13 +303,10 @@ legend {
   padding-left: max(var(--s-4), env(safe-area-inset-left, 0px));
 }
 
-/* Frosted Footer */
+/* Footer */
 .site-footer {
-  border-top: 1px solid rgba(255, 255, 255, 0.85);
-  background: rgba(242, 245, 251, 0.7);
-  -webkit-backdrop-filter: var(--blur-header);
-  backdrop-filter: var(--blur-header);
-  box-shadow: 0 -1px 0 rgba(13, 17, 23, 0.05);
+  border-top: 1px solid var(--border);
+  background: var(--bg-glass-footer);
   padding-top: var(--s-5);
   padding-right: max(var(--s-4), env(safe-area-inset-right, 0px));
   padding-bottom: calc(var(--s-6) + env(safe-area-inset-bottom, 0px));
@@ -391,7 +343,7 @@ legend {
 
 @media (hover: hover) and (pointer: fine) {
   .site-footer__link:hover {
-    color: var(--accent);
+    color: var(--neon);
   }
 }
 
@@ -419,10 +371,10 @@ legend {
 @keyframes pulseOpacity {
   0%,
   100% {
-    opacity: 0.45;
+    opacity: 0.35;
   }
   50% {
-    opacity: 0.92;
+    opacity: 0.85;
   }
 }
 
@@ -448,12 +400,8 @@ legend {
   .btn,
   .btn:active:not(:disabled),
   .brand-mark {
-    transition: opacity 150ms ease, background-color 150ms ease;
+    transition: opacity 150ms ease, background-color 150ms ease, color 150ms ease;
     transform: none;
-  }
-
-  .btn--primary::before {
-    display: none;
   }
 
   .is-spinning {

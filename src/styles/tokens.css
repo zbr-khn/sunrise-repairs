@@ -1,51 +1,27 @@
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
-  /* Gen-Z daylight glass palette: Porcelain + Electric Cobalt + Acid Lime + Sunrise Coral */
-  --bg-page: #eef3fb;
-  --bg-glass: rgba(255, 255, 255, 0.58);
-  --bg-glass-strong: rgba(255, 255, 255, 0.8);
-  --bg-glass-soft: rgba(255, 255, 255, 0.44);
-  --bg-glass-header: rgba(242, 246, 253, 0.58);
-  --bg-disabled: rgba(210, 218, 234, 0.52);
+  /* Strictly 2 colors everywhere: Black (#0a0a0a) and Neon Green (#b8ff00) */
+  --black: #0a0a0a;
+  --neon: #b8ff00;
 
-  --ink-primary: #0d1117;
-  --ink-secondary: #2d3442;
-  --ink-muted: #475063;
+  /* Flat alpha layers (zero gradients) */
+  --bg-page: var(--black);
+  --bg-glass: rgba(184, 255, 0, 0.045);
+  --bg-glass-hover: rgba(184, 255, 0, 0.1);
+  --bg-glass-header: rgba(10, 10, 10, 0.86);
+  --bg-glass-footer: rgba(10, 10, 10, 0.9);
+  --bg-disabled: rgba(10, 10, 10, 0.65);
 
-  --border-glass: rgba(255, 255, 255, 0.88);
-  --border: rgba(13, 17, 23, 0.12);
-  --border-strong: rgba(13, 17, 23, 0.24);
+  --ink-primary: var(--neon);
+  --ink-secondary: rgba(184, 255, 0, 0.84);
+  --ink-muted: rgba(184, 255, 0, 0.64);
+  --ink-booked: rgba(184, 255, 0, 0.5);
+  --ink-on-neon: var(--black);
 
-  /* Electric Cobalt primary accent (white label contrast ~6.7:1) */
-  --accent: #0047ff;
-  --accent-hover: #0038cc;
-  --accent-active: #002ca3;
-  --accent-tint: rgba(0, 71, 255, 0.09);
-  --accent-ink: #0033bd;
-  --accent-border: rgba(0, 71, 255, 0.45);
-
-  /* Acid Lime pop highlight (paired exclusively with #0d1117 ink, ~15.5:1) */
-  --pop-lime: #c8f904;
-  --pop-lime-soft: rgba(200, 249, 4, 0.26);
-
-  /* Ambient glow hues (used behind frosted glass only, zero purple/violet) */
-  --glow-sky: rgba(14, 165, 255, 0.42);
-  --glow-coral: rgba(255, 94, 58, 0.34);
-  --glow-lime: rgba(182, 245, 0, 0.38);
-
-  /* Semantic state tokens (all WCAG AA >= 4.5:1) */
-  --error-bg: rgba(254, 242, 242, 0.86);
-  --error-border: rgba(220, 38, 38, 0.32);
-  --error-ink: #991b1b;
-
-  --warn-bg: rgba(255, 250, 232, 0.88);
-  --warn-border: rgba(217, 119, 6, 0.38);
-  --warn-ink: #8a3d0a;
-
-  --success-bg: rgba(232, 253, 240, 0.88);
-  --success-border: rgba(22, 163, 74, 0.36);
-  --success-ink: #14532d;
+  --border: rgba(184, 255, 0, 0.24);
+  --border-strong: rgba(184, 255, 0, 0.52);
+  --border-solid: var(--neon);
 
   /* Typography */
   --font-sans: 'Public Sans', system-ui, -apple-system, 'Segoe UI', Roboto,
@@ -72,11 +48,10 @@
   /* Radius family */
   --r-sm: 8px;
   --r-md: 12px;
-  --r-lg: 18px;
+  --r-lg: 16px;
 
-  /* Glass blur metrics */
-  --blur-panel: blur(24px) saturate(185%);
-  --blur-header: blur(20px) saturate(180%);
+  /* Subtle blur for fixed chrome over scrolling content */
+  --blur-chrome: blur(14px);
 
   /* Layout metrics */
   --header-h: 3.75rem;
@@ -85,15 +60,7 @@
 
   /* Motion curves (Emil Kowalski) */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --dur-press: 120ms;
-  --dur-fast: 190ms;
-  --dur-state: 260ms;
-
-  /* Glass depth shadows */
-  --shadow-glass: 0 12px 32px -16px rgba(13, 17, 23, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.92);
-  --shadow-hover: 0 12px 24px -12px rgba(0, 71, 255, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  --shadow-cta: 0 10px 22px -10px rgba(0, 71, 255, 0.5);
+  --dur-press: 110ms;
+  --dur-fast: 180ms;
+  --dur-state: 240ms;
 }
