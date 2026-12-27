@@ -98,7 +98,7 @@ This project was built with assistance from **Google Antigravity** (using the **
 
 What AI was used for:
 - Reviewing the task requirements, rubric, and JSON data file, and writing a 20-point security checklist report prior to coding.
-- Scaffolding the Vite + React + TypeScript project, adding `@types/node`, `lucide-react`, and self-hosted `@fontsource/public-sans`.
+- Scaffolding the Vite + React + TypeScript project, adding `@types/node`, `lucide-react`, and self-hosted `@fontsource/bodoni-moda` + `@fontsource/hanken-grotesk`.
 - Writing `src/types/booking.ts`, `src/api/bookingApi.ts`, `src/hooks/useBookingFlow.ts`, `src/utils/formatters.ts`, `src/utils/validation.ts`, and all UI components in `src/components/`.
 - Writing the CSS design tokens and mobile-native styles (`src/styles/*.css`), `public/favicon.svg`, `index.html`, `privacy.html`, and `terms.html`.
 - Running a temporary headless Chrome verification script to inspect rendered screenshots at `320px`, `360px`, `768px`, and `1440px`, test loading/error/empty-day/conflict/confirmation states, and fix discovered visual issues (skip-link clipping, stale date counts on error, legal list paragraph spacing, unselected total label, and booking reference wrapping).

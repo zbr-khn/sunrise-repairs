@@ -4,10 +4,12 @@
 }
 
 .booking-title {
-  font-size: var(--text-xl);
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: 1.65rem;
   font-weight: 700;
   line-height: 1.15;
-  letter-spacing: -0.028em;
+  letter-spacing: -0.02em;
   color: var(--black);
   text-wrap: balance;
 }
@@ -717,7 +719,10 @@
 }
 
 .summary-total__amount {
-  font-size: var(--text-lg);
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
   color: var(--white);
 }
 
@@ -759,10 +764,12 @@
 }
 
 .confirm-card__title {
-  font-size: var(--text-2xl);
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: 1.875rem;
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
   color: var(--black);
   border-radius: 4px;
 }
@@ -931,7 +938,11 @@
 
 @media (min-width: 900px) {
   .booking-title {
-    font-size: var(--text-2xl);
+    font-size: 2.25rem;
+  }
+
+  .confirm-card__title {
+    font-size: 2.15rem;
   }
 
   .booking-layout {

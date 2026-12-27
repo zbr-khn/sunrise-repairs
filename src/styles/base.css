@@ -257,11 +257,13 @@ legend {
   display: inline-flex;
   align-items: baseline;
   flex-wrap: nowrap;
-  gap: 0.22em;
-  font-size: clamp(1.6875rem, 6.4vw, 2.75rem);
-  font-weight: 900;
+  gap: 0.2em;
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-size: clamp(1.85rem, 6.8vw, 3.15rem);
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.025em;
   white-space: nowrap;
 }
 
@@ -310,7 +312,7 @@ legend {
   }
 
   .brand-wordmark {
-    font-size: 1.5rem;
+    font-size: 1.6rem;
   }
 }
 
