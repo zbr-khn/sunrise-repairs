@@ -110,10 +110,14 @@ legend {
 
 .skip-link {
   position: fixed;
-  top: -100px;
-  left: var(--s-4);
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
   z-index: 100;
-  padding: var(--s-3) var(--s-4);
   background: var(--accent);
   color: #ffffff;
   font-size: var(--text-sm);
@@ -124,6 +128,13 @@ legend {
 
 .skip-link:focus-visible {
   top: calc(var(--s-2) + env(safe-area-inset-top, 0px));
+  left: var(--s-4);
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: var(--s-3) var(--s-4);
+  overflow: visible;
+  clip: auto;
   outline: 2px solid var(--ink-primary);
   outline-offset: 2px;
 }

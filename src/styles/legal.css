@@ -58,7 +58,8 @@
   color: var(--ink-secondary);
 }
 
-.legal-section p + p {
+.legal-section p + p,
+.legal-section ul + p {
   margin-top: var(--s-3);
 }
 

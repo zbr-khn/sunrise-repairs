@@ -66,7 +66,11 @@ export function BookingSummary({
       <div className="summary-total">
         <span>Estimated total</span>
         <span className="summary-total__amount tabular">
-          {hasPricing ? formatCurrency(totalEstimate, currency) : 'TBD'}
+          {!hasPricing
+            ? 'TBD'
+            : service
+              ? formatCurrency(totalEstimate, currency)
+              : `${formatCurrency(visitFee, currency)} + service`}
         </span>
       </div>
 

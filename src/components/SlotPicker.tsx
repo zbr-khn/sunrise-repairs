@@ -46,7 +46,7 @@ export function SlotPicker({
   conflictBannerRef,
   firstSlotRef,
 }: SlotPickerProps) {
-  const showDateStrip = days.length > 0 && (hasLoadedOnce || loadStatus === 'ready');
+  const showDateStrip = days.length > 0 && loadStatus !== 'error';
   const firstFreeIndex = activeDay?.slots.findIndex((slot) => slot.free) ?? -1;
 
   return (
