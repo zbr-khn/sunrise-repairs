@@ -1,38 +1,51 @@
 :root {
   color-scheme: light;
 
-  /* Surface and ink tokens (daylight workshop palette) */
-  --bg-page: #faf9f6;
-  --bg-surface: #ffffff;
-  --bg-subtle: #f1efea;
-  --bg-disabled: #eae7e1;
+  /* Gen-Z daylight glass palette: Porcelain + Electric Cobalt + Acid Lime + Sunrise Coral */
+  --bg-page: #eef3fb;
+  --bg-glass: rgba(255, 255, 255, 0.58);
+  --bg-glass-strong: rgba(255, 255, 255, 0.8);
+  --bg-glass-soft: rgba(255, 255, 255, 0.44);
+  --bg-glass-header: rgba(242, 246, 253, 0.58);
+  --bg-disabled: rgba(210, 218, 234, 0.52);
 
-  --ink-primary: #1c1b18;
-  --ink-secondary: #4a4740;
-  --ink-muted: #5d5950;
+  --ink-primary: #0d1117;
+  --ink-secondary: #2d3442;
+  --ink-muted: #475063;
 
-  --border: rgba(28, 27, 24, 0.14);
-  --border-strong: rgba(28, 27, 24, 0.3);
+  --border-glass: rgba(255, 255, 255, 0.88);
+  --border: rgba(13, 17, 23, 0.12);
+  --border-strong: rgba(13, 17, 23, 0.24);
 
-  /* Single committed accent: deep workshop teal */
-  --accent: #0f5c5c;
-  --accent-hover: #0b4949;
-  --accent-active: #083838;
-  --accent-tint: #ebf3f3;
-  --accent-ink: #0a3c3c;
+  /* Electric Cobalt primary accent (white label contrast ~6.7:1) */
+  --accent: #0047ff;
+  --accent-hover: #0038cc;
+  --accent-active: #002ca3;
+  --accent-tint: rgba(0, 71, 255, 0.09);
+  --accent-ink: #0033bd;
+  --accent-border: rgba(0, 71, 255, 0.45);
+
+  /* Acid Lime pop highlight (paired exclusively with #0d1117 ink, ~15.5:1) */
+  --pop-lime: #c8f904;
+  --pop-lime-soft: rgba(200, 249, 4, 0.26);
+
+  /* Ambient glow hues (used behind frosted glass only, zero purple/violet) */
+  --glow-sky: rgba(14, 165, 255, 0.42);
+  --glow-coral: rgba(255, 94, 58, 0.34);
+  --glow-lime: rgba(182, 245, 0, 0.38);
 
   /* Semantic state tokens (all WCAG AA >= 4.5:1) */
-  --error-bg: #fef2f2;
-  --error-border: #e5a3a3;
+  --error-bg: rgba(254, 242, 242, 0.86);
+  --error-border: rgba(220, 38, 38, 0.32);
   --error-ink: #991b1b;
 
-  --warn-bg: #fffbeb;
-  --warn-border: #e6c66a;
+  --warn-bg: rgba(255, 250, 232, 0.88);
+  --warn-border: rgba(217, 119, 6, 0.38);
   --warn-ink: #8a3d0a;
 
-  --success-bg: #f0fdf4;
-  --success-border: #86d3a0;
-  --success-ink: #166534;
+  --success-bg: rgba(232, 253, 240, 0.88);
+  --success-border: rgba(22, 163, 74, 0.36);
+  --success-ink: #14532d;
 
   /* Typography */
   --font-sans: 'Public Sans', system-ui, -apple-system, 'Segoe UI', Roboto,
@@ -43,8 +56,8 @@
   --text-sm: 0.875rem;  /* 14px */
   --text-base: 1rem;    /* 16px */
   --text-lg: 1.125rem;  /* 18px */
-  --text-xl: 1.375rem;  /* 22px */
-  --text-2xl: 1.75rem;  /* 28px */
+  --text-xl: 1.4375rem; /* 23px */
+  --text-2xl: 1.875rem; /* 30px */
 
   /* Spacing rhythm (4px base) */
   --s-1: 0.25rem;
@@ -56,13 +69,17 @@
   --s-8: 2rem;
   --s-10: 3rem;
 
-  /* Single radius family */
-  --r-sm: 6px;
-  --r-md: 10px;
-  --r-lg: 14px;
+  /* Radius family */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+
+  /* Glass blur metrics */
+  --blur-panel: blur(24px) saturate(185%);
+  --blur-header: blur(20px) saturate(180%);
 
   /* Layout metrics */
-  --header-h: 3.5rem;
+  --header-h: 3.75rem;
   --content-max: 62rem;
   --tap-min: 44px;
 
@@ -70,9 +87,13 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --dur-press: 120ms;
-  --dur-fast: 180ms;
-  --dur-state: 240ms;
+  --dur-fast: 190ms;
+  --dur-state: 260ms;
 
-  /* Single elevation shadow for floating surfaces only */
-  --shadow-bar: 0 -4px 16px rgba(28, 27, 24, 0.08);
+  /* Glass depth shadows */
+  --shadow-glass: 0 12px 32px -16px rgba(13, 17, 23, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --shadow-hover: 0 12px 24px -12px rgba(0, 71, 255, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --shadow-cta: 0 10px 22px -10px rgba(0, 71, 255, 0.5);
 }
