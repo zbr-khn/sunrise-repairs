@@ -6,31 +6,35 @@ export function ShopHeader({ homeHref = './' }: ShopHeaderProps) {
   return (
     <header className="site-header">
       <div className="site-header__inner">
-        <a className="brand-link" href={homeHref}>
-          <svg
-            className="brand-mark"
-            viewBox="0 0 32 32"
-            width="30"
-            height="30"
-            aria-hidden="true"
-          >
-            <rect width="32" height="32" rx="8" fill="#161A1D" />
-            <path
-              d="M8 21h16M16 9a7 7 0 0 1 7 7H9a7 7 0 0 1 7-7Z"
-              fill="none"
-              stroke="#FFFFFF"
-              strokeWidth="2.3"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <path
-              d="M16 5.5v1.8M9.3 8.6l1.3 1.3M22.7 8.6l-1.3 1.3"
-              stroke="#E5383B"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-            />
-          </svg>
-          <span>Sunrise Repairs</span>
+        <a className="brand-link" href={homeHref} aria-label="Sunrise Repairs">
+          <span className="brand-blocks" aria-hidden="true">
+            <span className="brand-block brand-block--dark">
+              <svg
+                className="brand-mark"
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 17h16M12 7a5 5 0 0 1 5 5H7a5 5 0 0 1 5-5Z"
+                  fill="none"
+                  stroke="#FFFFFF"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M12 3.5v1.6M6.3 6.2l1.2 1.2M17.7 6.2l-1.2 1.2"
+                  stroke="#E5383B"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <span>Sunrise</span>
+            </span>
+            <span className="brand-block brand-block--accent">Repairs</span>
+          </span>
         </a>
       </div>
     </header>

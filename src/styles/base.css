@@ -243,26 +243,95 @@ legend {
 .brand-link {
   display: inline-flex;
   align-items: center;
-  gap: var(--s-2);
   min-height: var(--tap-min);
   text-decoration: none;
-  color: var(--black);
-  font-weight: 700;
-  font-size: var(--text-base);
-  letter-spacing: -0.02em;
+  border-radius: 6px;
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.brand-link:active {
+  transform: scale(0.975);
+}
+
+.brand-blocks {
+  display: inline-flex;
+  align-items: stretch;
+  overflow: hidden;
+  border-radius: 4px;
+  border: 1.5px solid var(--black);
+}
+
+.brand-block {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  font-size: 1.125rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
   white-space: nowrap;
+  color: var(--white);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.brand-block--dark {
+  background: var(--carbon);
+}
+
+.brand-block--accent {
+  background: var(--mahogany);
 }
 
 .brand-mark {
-  width: 30px;
-  height: 30px;
+  width: 20px;
+  height: 20px;
   flex-shrink: 0;
   transition: transform var(--dur-fast) var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .brand-link:hover .brand-block--accent {
+    background: var(--mahogany-dark);
+  }
+
+  .brand-link:hover .brand-block--dark {
+    background: var(--black);
+  }
+
   .brand-link:hover .brand-mark {
-    transform: scale(1.07) rotate(-6deg);
+    transform: translateY(-1px) rotate(-6deg);
+  }
+}
+
+@media (min-width: 600px) {
+  :root {
+    --header-h: 5.25rem;
+  }
+
+  .brand-block {
+    padding: 12px 18px;
+    font-size: 1.5rem;
+    gap: 10px;
+  }
+
+  .brand-mark {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (max-width: 345px) {
+  .brand-block {
+    padding: 8px 10px;
+    font-size: 1rem;
+    gap: 6px;
+  }
+
+  .brand-mark {
+    width: 18px;
+    height: 18px;
   }
 }
 
