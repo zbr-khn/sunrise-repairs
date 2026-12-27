@@ -12,7 +12,7 @@
   gap: var(--s-1);
   min-height: var(--tap-min);
   margin-bottom: var(--s-3);
-  color: var(--smoke);
+  color: var(--black);
   font-size: var(--text-sm);
   font-weight: 700;
   text-decoration: underline;
@@ -23,7 +23,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .legal-back:hover {
-    color: var(--strawberry);
+    color: var(--mahogany);
     transform: translateX(-2px);
   }
 }
@@ -33,13 +33,13 @@
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.025em;
-  color: var(--white);
+  color: var(--black);
 }
 
 .legal-updated {
   margin-top: var(--s-2);
   font-size: var(--text-sm);
-  color: var(--silver);
+  color: var(--ink-muted);
 }
 
 .legal-section {
@@ -50,7 +50,7 @@
   font-size: var(--text-lg);
   font-weight: 700;
   line-height: 1.3;
-  color: var(--white);
+  color: var(--black);
   margin-bottom: var(--s-2);
 }
 
@@ -58,7 +58,7 @@
 .legal-section li {
   font-size: var(--text-base);
   line-height: 1.6;
-  color: var(--dust);
+  color: var(--ink-secondary);
 }
 
 .legal-section p + p,

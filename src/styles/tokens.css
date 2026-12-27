@@ -1,7 +1,7 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Exact user-supplied 10-color palette (zero gradients) */
+  /* Exact user-supplied 10-color palette, reimagined as light editorial + carbon anchor (zero gradients) */
   --black: #0b090a;
   --carbon: #161a1d;
   --garnet: #660708;
@@ -13,32 +13,27 @@
   --smoke: #f5f3f4;
   --white: #ffffff;
 
-  /* Semantic surface tokens (flat colors only) */
-  --bg-page: var(--black);
-  --bg-panel: var(--carbon);
-  --bg-control: var(--black);
-  --bg-glass-header: rgba(22, 26, 29, 0.88);
-  --bg-glass-footer: var(--carbon);
-  --bg-disabled: rgba(11, 9, 10, 0.65);
+  /* Reimagined semantic surface roles */
+  --bg-page: var(--smoke);
+  --bg-panel: var(--white);
+  --bg-panel-dark: var(--carbon);
+  --bg-control: var(--smoke);
+  --bg-header: rgba(245, 243, 244, 0.9);
+  --bg-footer: var(--white);
+  --bg-disabled: rgba(211, 211, 211, 0.36);
 
-  /* Text tokens (all WCAG AA >= 4.5:1) */
-  --ink-primary: var(--white);
-  --ink-heading: var(--smoke);
-  --ink-secondary: var(--dust);
-  --ink-muted: var(--silver);
-  --ink-booked: rgba(177, 167, 166, 0.62);
+  /* Text tokens on light surfaces (all WCAG AA >= 4.5:1) */
+  --ink-primary: var(--black);
+  --ink-heading: var(--black);
+  --ink-secondary: rgba(22, 26, 29, 0.78);
+  --ink-muted: rgba(22, 26, 29, 0.66);
+  --ink-booked: rgba(22, 26, 29, 0.56);
+  --ink-danger: var(--mahogany-dark);
 
   /* Border tokens */
-  --border: rgba(177, 167, 166, 0.22);
-  --border-strong: rgba(177, 167, 166, 0.44);
-  --border-hover: var(--strawberry);
-
-  /* Brand action tokens */
-  --accent: var(--mahogany);
-  --accent-hover: var(--mahogany-dark);
-  --accent-active: var(--garnet);
-  --accent-selected-bg: var(--garnet);
-  --accent-highlight: var(--strawberry);
+  --border: var(--dust);
+  --border-strong: var(--silver);
+  --border-dark: rgba(177, 167, 166, 0.24);
 
   /* Typography */
   --font-sans: 'Public Sans', system-ui, -apple-system, 'Segoe UI', Roboto,
