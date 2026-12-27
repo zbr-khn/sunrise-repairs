@@ -34,8 +34,7 @@
   --border-strong: var(--silver);
   --border-dark: rgba(177, 167, 166, 0.24);
 
-  /* Typography: calligraphic script brand + editorial serif headings + grotesk UI */
-  --font-script: 'Pinyon Script', 'Snell Roundhand', Georgia, serif;
+  /* Typography: high-contrast editorial serif display + refined grotesk UI */
   --font-display: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
   --font-sans: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto,
     Helvetica, Arial, sans-serif;
