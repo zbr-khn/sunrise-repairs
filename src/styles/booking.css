@@ -726,9 +726,34 @@
   color: var(--white);
 }
 
+.summary-alert {
+  margin-top: var(--s-4);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+  padding: var(--s-3);
+  border-radius: var(--r-sm);
+  border: 1.5px solid var(--strawberry);
+  background: var(--garnet);
+  color: var(--white);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.summary-alert svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--strawberry);
+}
+
 .summary-submit {
   margin-top: var(--s-5);
   min-height: 50px;
+}
+
+.summary-alert + .summary-submit {
+  margin-top: var(--s-3);
 }
 
 @media (hover: hover) and (pointer: fine) {

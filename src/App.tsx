@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { BookingConfirmation } from './components/BookingConfirmation';
 import { BookingSummary } from './components/BookingSummary';
 import { CustomerDetailsForm } from './components/CustomerDetailsForm';
@@ -9,6 +9,45 @@ import { SlotPicker } from './components/SlotPicker';
 import { useBookingFlow } from './hooks/useBookingFlow';
 import { formatCurrency } from './utils/formatters';
 
+type ScrollTarget =
+  | 'conflict'
+  | 'error'
+  | 'invalid-service'
+  | 'invalid-slot'
+  | 'invalid-name'
+  | 'invalid-phone'
+  | 'confirmed';
+
+interface PendingScroll {
+  target: ScrollTarget;
+  nonce: number;
+}
+
+function getScrollBehavior(): ScrollBehavior {
+  if (
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    return 'auto';
+  }
+  return 'smooth';
+}
+
+function scrollAndFocus(
+  el: HTMLElement | null,
+  options: { topPadding?: number; behavior?: ScrollBehavior } = {},
+) {
+  if (!el) return;
+  const topPadding = options.topPadding ?? 20;
+  const behavior = options.behavior ?? getScrollBehavior();
+  const rect = el.getBoundingClientRect();
+  const targetTop = Math.max(0, rect.top + window.scrollY - topPadding);
+
+  // Focus without native scroll so mobile browsers never cancel the smooth scroll.
+  el.focus({ preventScroll: true });
+  window.scrollTo({ top: targetTop, behavior });
+}
+
 export function App() {
   const flow = useBookingFlow();
 
@@ -17,52 +56,119 @@ export function App() {
   const nameInputRef = useRef<HTMLInputElement | null>(null);
   const phoneInputRef = useRef<HTMLInputElement | null>(null);
   const conflictBannerRef = useRef<HTMLDivElement | null>(null);
+  const errorPanelRef = useRef<HTMLDivElement | null>(null);
   const confirmHeadingRef = useRef<HTMLHeadingElement | null>(null);
+  const prevLoadStatusRef = useRef(flow.loadStatus);
+
+  const [pendingScroll, setPendingScroll] = useState<PendingScroll | null>(null);
+
+  const queueScroll = (target: ScrollTarget) => {
+    setPendingScroll({ target, nonce: Date.now() });
+  };
+
+  // Scroll only after React commits the updated banner/error/confirmation DOM.
+  useEffect(() => {
+    if (!pendingScroll) return;
+
+    const frame = window.requestAnimationFrame(() => {
+      switch (pendingScroll.target) {
+        case 'conflict':
+          scrollAndFocus(conflictBannerRef.current, { topPadding: 20 });
+          break;
+        case 'error':
+          scrollAndFocus(errorPanelRef.current, { topPadding: 20 });
+          break;
+        case 'invalid-service':
+          scrollAndFocus(firstServiceRef.current, { topPadding: 88 });
+          break;
+        case 'invalid-slot':
+          if (flow.loadStatus === 'error' && errorPanelRef.current) {
+            scrollAndFocus(errorPanelRef.current, { topPadding: 20 });
+          } else if (firstSlotRef.current) {
+            scrollAndFocus(firstSlotRef.current, { topPadding: 88 });
+          } else {
+            scrollAndFocus(document.getElementById('slot-heading'), {
+              topPadding: 20,
+            });
+          }
+          break;
+        case 'invalid-name':
+          scrollAndFocus(nameInputRef.current, { topPadding: 88 });
+          break;
+        case 'invalid-phone':
+          scrollAndFocus(phoneInputRef.current, { topPadding: 88 });
+          break;
+        case 'confirmed':
+          window.scrollTo({ top: 0, behavior: 'auto' });
+          confirmHeadingRef.current?.focus({ preventScroll: true });
+          break;
+      }
+      setPendingScroll(null);
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [pendingScroll, flow.loadStatus]);
+
+  // If a slot fetch fails while the user is scrolled past the slot section, bring the alert into view.
+  useEffect(() => {
+    const prev = prevLoadStatusRef.current;
+    prevLoadStatusRef.current = flow.loadStatus;
+
+    if (prev !== 'error' && flow.loadStatus === 'error') {
+      const frame = window.requestAnimationFrame(() => {
+        const panel = errorPanelRef.current;
+        if (!panel) return;
+        const rect = panel.getBoundingClientRect();
+        const isOffScreen = rect.top < 0 || rect.bottom > window.innerHeight;
+        if (isOffScreen) {
+          scrollAndFocus(panel, { topPadding: 20 });
+        }
+      });
+      return () => window.cancelAnimationFrame(frame);
+    }
+  }, [flow.loadStatus]);
 
   const handleConfirm = async () => {
     const result = await flow.submitBooking();
 
     if (result.outcome === 'invalid') {
-      const targetMap = {
-        service: firstServiceRef.current,
-        slot: firstSlotRef.current,
-        name: nameInputRef.current,
-        phone: phoneInputRef.current,
-      };
-      const target = targetMap[result.firstField];
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        window.requestAnimationFrame(() => target.focus());
-      } else {
-        document.getElementById('slot-heading')?.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start',
-        });
+      if (result.firstField === 'slot' && flow.loadStatus === 'error') {
+        queueScroll('error');
+        return;
       }
+      const targetByField: Record<typeof result.firstField, ScrollTarget> = {
+        service: 'invalid-service',
+        slot: 'invalid-slot',
+        name: 'invalid-name',
+        phone: 'invalid-phone',
+      };
+      queueScroll(targetByField[result.firstField]);
       return;
     }
 
     if (result.outcome === 'conflict') {
-      window.requestAnimationFrame(() => {
-        conflictBannerRef.current?.scrollIntoView({
-          behavior: 'smooth',
-          block: 'center',
-        });
-        conflictBannerRef.current?.focus();
-      });
+      queueScroll('conflict');
       return;
     }
 
     if (result.outcome === 'confirmed') {
-      window.scrollTo({ top: 0, behavior: 'auto' });
-      window.requestAnimationFrame(() => {
-        confirmHeadingRef.current?.focus();
-      });
+      queueScroll('confirmed');
     }
   };
 
   const currency = flow.bookingData?.currency ?? 'INR';
   const visitFee = flow.bookingData?.visitFee ?? 0;
+
+  const activeErrorCount = Object.values(flow.errors).filter(Boolean).length;
+  const actionFeedback = flow.slotConflict
+    ? 'That slot was just taken. Pick another free time above.'
+    : flow.loadStatus === 'error'
+      ? 'Slots could not be loaded. Press Try again above.'
+      : activeErrorCount > 0
+        ? `${activeErrorCount} ${
+            activeErrorCount === 1 ? 'detail needs' : 'details need'
+          } attention above.`
+        : null;
 
   return (
     <>
@@ -135,6 +241,7 @@ export function App() {
                   onSelectSlot={flow.selectSlot}
                   onJumpToSlot={flow.jumpToSlot}
                   conflictBannerRef={conflictBannerRef}
+                  errorPanelRef={errorPanelRef}
                   firstSlotRef={firstSlotRef}
                 />
 
@@ -156,6 +263,7 @@ export function App() {
                 visitFee={visitFee}
                 currency={currency}
                 isSubmitting={flow.isSubmitting}
+                actionFeedback={actionFeedback}
                 onConfirm={() => void handleConfirm()}
               />
             </form>

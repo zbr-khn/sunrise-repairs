@@ -1,4 +1,4 @@
-import { Loader2 } from 'lucide-react';
+import { AlertCircle, Loader2 } from 'lucide-react';
 import type { LoadStatus, Service, Slot } from '../types/booking';
 import {
   formatCurrency,
@@ -14,6 +14,7 @@ interface BookingSummaryProps {
   visitFee: number;
   currency: string;
   isSubmitting: boolean;
+  actionFeedback: string | null;
   onConfirm: () => void;
 }
 
@@ -24,6 +25,7 @@ export function BookingSummary({
   visitFee,
   currency,
   isSubmitting,
+  actionFeedback,
   onConfirm,
 }: BookingSummaryProps) {
   const hasPricing = visitFee > 0;
@@ -73,6 +75,13 @@ export function BookingSummary({
               : `${formatCurrency(visitFee, currency)} + service`}
         </span>
       </div>
+
+      {actionFeedback ? (
+        <p className="summary-alert" role="status">
+          <AlertCircle size={15} strokeWidth={2} aria-hidden="true" />
+          <span>{actionFeedback}</span>
+        </p>
+      ) : null}
 
       <button
         type="submit"

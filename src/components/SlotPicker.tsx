@@ -25,6 +25,7 @@ interface SlotPickerProps {
   onSelectSlot: (slotId: string) => void;
   onJumpToSlot: (slotId: string) => void;
   conflictBannerRef: React.RefObject<HTMLDivElement | null>;
+  errorPanelRef: React.RefObject<HTMLDivElement | null>;
   firstSlotRef?: React.RefObject<HTMLInputElement | null>;
 }
 
@@ -44,6 +45,7 @@ export function SlotPicker({
   onSelectSlot,
   onJumpToSlot,
   conflictBannerRef,
+  errorPanelRef,
   firstSlotRef,
 }: SlotPickerProps) {
   const showDateStrip = days.length > 0 && loadStatus !== 'error';
@@ -126,7 +128,12 @@ export function SlotPicker({
             </p>
           </div>
         ) : loadStatus === 'error' ? (
-          <div className="error-panel enter-panel" role="alert">
+          <div
+            ref={errorPanelRef}
+            className="error-panel enter-panel"
+            role="alert"
+            tabIndex={-1}
+          >
             <div className="error-panel__icon" aria-hidden="true">
               <AlertCircle size={20} strokeWidth={2} />
             </div>
