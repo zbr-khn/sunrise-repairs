@@ -941,7 +941,7 @@
 
   .summary-card {
     position: sticky;
-    top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + var(--s-6));
+    top: var(--s-6);
   }
 }
 

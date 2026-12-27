@@ -7,33 +7,23 @@ export function ShopHeader({ homeHref = './' }: ShopHeaderProps) {
     <header className="site-header">
       <div className="site-header__inner">
         <a className="brand-link" href={homeHref} aria-label="Sunrise Repairs">
-          <span className="brand-blocks" aria-hidden="true">
-            <span className="brand-block brand-block--dark">
-              <svg
-                className="brand-mark"
-                viewBox="0 0 24 24"
-                width="20"
-                height="20"
-                aria-hidden="true"
-              >
-                <path
-                  d="M4 17h16M12 7a5 5 0 0 1 5 5H7a5 5 0 0 1 5-5Z"
-                  fill="none"
-                  stroke="#FFFFFF"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M12 3.5v1.6M6.3 6.2l1.2 1.2M17.7 6.2l-1.2 1.2"
-                  stroke="#E5383B"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                />
-              </svg>
-              <span>Sunrise</span>
-            </span>
-            <span className="brand-block brand-block--accent">Repairs</span>
+          <svg
+            className="brand-mark"
+            viewBox="0 0 64 48"
+            width="64"
+            height="48"
+            aria-hidden="true"
+          >
+            <rect x="2" y="8" width="18" height="32" rx="9" fill="#0B090A" />
+            <rect x="16" y="4" width="18" height="34" rx="9" fill="#660708" />
+            <rect x="30" y="10" width="18" height="34" rx="9" fill="#BA181B" />
+            <rect x="44" y="6" width="18" height="30" rx="9" fill="#E5383B" />
+            <circle cx="25" cy="21" r="6" fill="#F5F3F4" />
+            <circle cx="39" cy="27" r="5" fill="#FFFFFF" />
+          </svg>
+          <span className="brand-wordmark" aria-hidden="true">
+            <span className="brand-word brand-word--dark">Sunrise</span>
+            <span className="brand-word brand-word--accent">Repairs</span>
           </span>
         </a>
       </div>
