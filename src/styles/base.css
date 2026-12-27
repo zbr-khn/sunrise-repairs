@@ -266,29 +266,6 @@ legend {
   }
 }
 
-.header-location {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: var(--white);
-  border: 1px solid var(--dust);
-  font-size: var(--text-xs);
-  font-weight: 600;
-  color: var(--carbon);
-  white-space: nowrap;
-}
-
-.header-location::before {
-  content: '';
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--strawberry);
-  flex-shrink: 0;
-}
-
 /* Main shell */
 .page-main {
   flex: 1;

@@ -32,7 +32,6 @@ export function ShopHeader({ homeHref = './' }: ShopHeaderProps) {
           </svg>
           <span>Sunrise Repairs</span>
         </a>
-        <span className="header-location">Pune home visits</span>
       </div>
     </header>
   );
