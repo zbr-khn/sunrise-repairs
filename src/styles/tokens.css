@@ -1,0 +1,78 @@
+:root {
+  color-scheme: light;
+
+  /* Surface and ink tokens (daylight workshop palette) */
+  --bg-page: #faf9f6;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1efea;
+  --bg-disabled: #eae7e1;
+
+  --ink-primary: #1c1b18;
+  --ink-secondary: #4a4740;
+  --ink-muted: #5d5950;
+
+  --border: rgba(28, 27, 24, 0.14);
+  --border-strong: rgba(28, 27, 24, 0.3);
+
+  /* Single committed accent: deep workshop teal */
+  --accent: #0f5c5c;
+  --accent-hover: #0b4949;
+  --accent-active: #083838;
+  --accent-tint: #ebf3f3;
+  --accent-ink: #0a3c3c;
+
+  /* Semantic state tokens (all WCAG AA >= 4.5:1) */
+  --error-bg: #fef2f2;
+  --error-border: #e5a3a3;
+  --error-ink: #991b1b;
+
+  --warn-bg: #fffbeb;
+  --warn-border: #e6c66a;
+  --warn-ink: #8a3d0a;
+
+  --success-bg: #f0fdf4;
+  --success-border: #86d3a0;
+  --success-ink: #166534;
+
+  /* Typography */
+  --font-sans: 'Public Sans', system-ui, -apple-system, 'Segoe UI', Roboto,
+    Helvetica, Arial, sans-serif;
+
+  /* Scale (fixed rem, Operate mode) */
+  --text-xs: 0.8125rem; /* 13px floor */
+  --text-sm: 0.875rem;  /* 14px */
+  --text-base: 1rem;    /* 16px */
+  --text-lg: 1.125rem;  /* 18px */
+  --text-xl: 1.375rem;  /* 22px */
+  --text-2xl: 1.75rem;  /* 28px */
+
+  /* Spacing rhythm (4px base) */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.25rem;
+  --s-6: 1.5rem;
+  --s-8: 2rem;
+  --s-10: 3rem;
+
+  /* Single radius family */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+
+  /* Layout metrics */
+  --header-h: 3.5rem;
+  --content-max: 62rem;
+  --tap-min: 44px;
+
+  /* Motion curves (Emil Kowalski) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-press: 120ms;
+  --dur-fast: 180ms;
+  --dur-state: 240ms;
+
+  /* Single elevation shadow for floating surfaces only */
+  --shadow-bar: 0 -4px 16px rgba(28, 27, 24, 0.08);
+}
