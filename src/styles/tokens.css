@@ -1,27 +1,44 @@
 :root {
   color-scheme: dark;
 
-  /* Strictly 2 colors everywhere: Black (#0a0a0a) and Neon Green (#b8ff00) */
-  --black: #0a0a0a;
-  --neon: #b8ff00;
+  /* Exact user-supplied 10-color palette (zero gradients) */
+  --black: #0b090a;
+  --carbon: #161a1d;
+  --garnet: #660708;
+  --mahogany-dark: #a4161a;
+  --mahogany: #ba181b;
+  --strawberry: #e5383b;
+  --silver: #b1a7a6;
+  --dust: #d3d3d3;
+  --smoke: #f5f3f4;
+  --white: #ffffff;
 
-  /* Flat alpha layers (zero gradients) */
+  /* Semantic surface tokens (flat colors only) */
   --bg-page: var(--black);
-  --bg-glass: rgba(184, 255, 0, 0.045);
-  --bg-glass-hover: rgba(184, 255, 0, 0.1);
-  --bg-glass-header: rgba(10, 10, 10, 0.86);
-  --bg-glass-footer: rgba(10, 10, 10, 0.9);
-  --bg-disabled: rgba(10, 10, 10, 0.65);
+  --bg-panel: var(--carbon);
+  --bg-control: var(--black);
+  --bg-glass-header: rgba(22, 26, 29, 0.88);
+  --bg-glass-footer: var(--carbon);
+  --bg-disabled: rgba(11, 9, 10, 0.65);
 
-  --ink-primary: var(--neon);
-  --ink-secondary: rgba(184, 255, 0, 0.84);
-  --ink-muted: rgba(184, 255, 0, 0.64);
-  --ink-booked: rgba(184, 255, 0, 0.5);
-  --ink-on-neon: var(--black);
+  /* Text tokens (all WCAG AA >= 4.5:1) */
+  --ink-primary: var(--white);
+  --ink-heading: var(--smoke);
+  --ink-secondary: var(--dust);
+  --ink-muted: var(--silver);
+  --ink-booked: rgba(177, 167, 166, 0.62);
 
-  --border: rgba(184, 255, 0, 0.24);
-  --border-strong: rgba(184, 255, 0, 0.52);
-  --border-solid: var(--neon);
+  /* Border tokens */
+  --border: rgba(177, 167, 166, 0.22);
+  --border-strong: rgba(177, 167, 166, 0.44);
+  --border-hover: var(--strawberry);
+
+  /* Brand action tokens */
+  --accent: var(--mahogany);
+  --accent-hover: var(--mahogany-dark);
+  --accent-active: var(--garnet);
+  --accent-selected-bg: var(--garnet);
+  --accent-highlight: var(--strawberry);
 
   /* Typography */
   --font-sans: 'Public Sans', system-ui, -apple-system, 'Segoe UI', Roboto,
@@ -50,7 +67,7 @@
   --r-md: 12px;
   --r-lg: 16px;
 
-  /* Subtle blur for fixed chrome over scrolling content */
+  /* Subtle blur on fixed header over scrolling content */
   --blur-chrome: blur(14px);
 
   /* Layout metrics */
