@@ -1,7 +1,7 @@
 # Sunrise Repairs: Home Visit Booking Page
 
 **Live link:** https://sunrise-repairs.vercel.app/  
-**Walkthrough video (2 to 3 min):** Add your unlisted YouTube or open Google Drive link here.  
+**Walkthrough video (2 to 3 min):** https://youtu.be/hHXv1vEvcjM  
 **Repository:** https://github.com/zbr-khn/sunrise-repairs
 
 A mobile-first appliance repair booking page for Sunrise Repairs (a fictional shop in Pune). Customers pick a service (AC, fridge, washing machine, or geyser), choose a free home visit slot, enter their name and mobile number, and receive a confirmation reference without losing typed input when loading is slow, fails, or a slot is taken right before confirmation.
@@ -130,12 +130,10 @@ Open `src/hooks/useBookingFlow.ts` alongside `src/api/bookingApi.ts` and explain
 - **Simulated conflict trigger:** The slot-just-taken race triggers on the first confirmation attempt of each session so reviewers can always inspect conflict recovery without debug toggles. A production app would rely on atomic server-side slot locking.
 - **No committed automated test suite:** Verification was performed with TypeScript checks, production Vite builds, and a temporary headless Chrome CDP script checking `320px`, `360px`, `768px`, and `1440px`, font loading, overflow, tap sizes, keyboard arrow navigation, all 4 states, legal pages, and console errors.
 - **Device and asset gaps:** Confirmed mobile auto-scroll behavior after Zubair tested on a phone and caught the off-screen conflict banner bug (`77b7dc8`). Full cross-device iOS/Android checks remain helpful. No PNG `apple-touch-icon` or `og:image` preview image is added yet (only `favicon.svg`).
-- **Pending submission items:** 2 to 3 minute voice walkthrough link and your personal time-spent entry below.
 
 ## Time spent
 
-- Roughly 5 to 6 hours total across ideation, planning, design iterations (palette, typography, and header rework), building with AI assistance, real-phone testing, fixing the mobile scroll-to-error bug, and deploying to Vercel.
-- (Voice walkthrough recording time: add if needed before final submission.)
+- Roughly 5 to 6 hours total across ideation, planning, design iterations (palette, typography, and header rework), building with AI assistance, real-phone testing, fixing the mobile scroll-to-error bug, deploying to Vercel, and recording the voice walkthrough.
 
 ## AI use declaration
 
@@ -147,7 +145,8 @@ What AI was used for:
 - Writing `src/types/booking.ts`, `src/api/bookingApi.ts`, `src/hooks/useBookingFlow.ts`, `src/utils/formatters.ts`, `src/utils/validation.ts`, and all components in `src/components/`.
 - Designing and iterating on CSS tokens, mobile-native styles, and visual identity in `src/styles/*.css`, `public/favicon.svg`, `index.html`, `privacy.html`, and `terms.html` (moving from an initial teal theme, through cobalt glassmorphism and a 2-color neon/black experiment, to the current light editorial palette with Carbon Black summary anchor, removing the header dividing line and decorative pill badge, adding the interlocking mark, and pairing `Bodoni Moda` with `Hanken Grotesk`). Commit `0ec1b5f` (a `Pinyon Script` experiment) was reverted back to `Bodoni Moda` + `Hanken Grotesk` and `@fontsource/pinyon-script` was removed.
 - Running a temporary headless Chrome verification script across `320px`, `360px`, `768px`, and `1440px` to verify loading, failed load, empty day, slot-just-taken conflict, confirmation receipt, legal pages, fonts, overflow, and keyboard navigation, plus fixing discovered visual and mobile UX issues (skip-link clipping, stale date counts on error, legal list spacing, unselected total wording, single-line booking reference wrapping, and post-commit `useEffect` scroll-and-focus with `preventScroll: true` + inline summary alert on mobile errors/conflicts).
-- Drafting and updating this README (including adding the Vercel live link) and creating git commits.
+- Capturing real `360x800` screenshots from the Vercel deployment, assembling the silent `2:30` visual walkthrough video frames with highlighted code snippets, and generating the timed `.srt` subtitle and script cues (the voiceover narration was recorded by Zubair).
+- Drafting and updating this README (including adding the Vercel live link and YouTube walkthrough link) and creating git commits.
 
 Before submitting, Zubair reviewed the app on phone and desktop, deployed it to Vercel, and recorded the 2 to 3 minute voice walkthrough explaining the code in his own words.
 
