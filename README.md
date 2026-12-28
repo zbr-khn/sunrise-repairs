@@ -1,6 +1,6 @@
 # Sunrise Repairs: Home Visit Booking Page
 
-**Live link:** Pending Vercel deployment (build command: `npm run build`, output directory: `dist`).  
+**Live link:** https://sunrise-repairs.vercel.app/  
 **Walkthrough video (2 to 3 min):** Add your unlisted YouTube or open Google Drive link here.  
 **Repository:** https://github.com/zbr-khn/sunrise-repairs
 
@@ -29,7 +29,7 @@ A mobile-first appliance repair booking page for Sunrise Repairs (a fictional sh
 - **Header:** Seamless borderless header (no dividing line, no pill badges) featuring an interlocking color-block geometric mark and oversized `Sunrise Repairs` wordmark.
 - **Typography (100% self-hosted):** `Bodoni Moda` (`600`/`700`) for the brand lockup and main display headings, paired with `Hanken Grotesk` (`400`/`500`/`600`/`700`) for UI labels, slots, inputs, buttons, and tabular INR prices (keeping the `₹` glyph and digits aligned on one baseline).
 - **360 px mobile polish:** `viewport-fit=cover` with `interactive-widget=resizes-content`, `16px` minimum input size (prevents iOS focus zoom), `44px+` tap targets across interactive controls, `overscroll-behavior: none` (prevents accidental pull-to-refresh wiping form data), `touch-action: manipulation`, `-webkit-tap-highlight-color: transparent`, safe-area inset padding, and zero horizontal overflow verified at `320px`, `360px`, `768px`, and `1440px`.
-- **Keyboard and screen-reader support:** Skip link first in tab order, native radio groups for services and time slots, WAI-ARIA `tablist` with roving `tabIndex` and `ArrowLeft`/`ArrowRight`/`Home`/`End` navigation on day tabs, `aria-live="polite"` status updates, `role="alert"` on errors and slot conflicts, instant `:focus-visible` outlines, and focus moving to the first invalid field, conflict banner, or confirmation heading.
+- **Keyboard and screen-reader support:** Skip link first in tab order, native radio groups for services and time slots, WAI-ARIA `tablist` with roving `tabIndex` and `ArrowLeft`/`ArrowRight`/`Home`/`End` navigation on day tabs, `aria-live="polite"` status updates, `role="alert"` on errors and slot conflicts, instant `:focus-visible` outlines, smooth scroll-and-focus (`preventScroll: true` so mobile browsers never cancel scrolling) straight back to any off-screen conflict banner, failed-load panel, or invalid field, and inline submit feedback above **Confirm booking**.
 - **Motion:** Subtle GPU-composited (`transform`/`opacity`) press scales (`0.97`), desktop-only hover lifts gated behind `@media (hover: hover) and (pointer: fine)`, short stagger on slot arrival, and full `prefers-reduced-motion: reduce` support.
 
 ## Security and privacy notes
@@ -129,8 +129,8 @@ Open `src/hooks/useBookingFlow.ts` alongside `src/api/bookingApi.ts` and explain
 - **Minimal customer fields:** No street address, landmark, pincode, or appliance-issue description field (kept focused on what the task requested).
 - **Simulated conflict trigger:** The slot-just-taken race triggers on the first confirmation attempt of each session so reviewers can always inspect conflict recovery without debug toggles. A production app would rely on atomic server-side slot locking.
 - **No committed automated test suite:** Verification was performed with TypeScript checks, production Vite builds, and a temporary headless Chrome CDP script checking `320px`, `360px`, `768px`, and `1440px`, font loading, overflow, tap sizes, keyboard arrow navigation, all 4 states, legal pages, and console errors.
-- **Device and asset gaps:** Physical iOS/Android phone verification (software keyboard resizing, safe-area insets, overscroll, and tap feel) should be confirmed on hardware. No PNG `apple-touch-icon` or `og:image` preview image is added yet (only `favicon.svg`).
-- **Pending submission items:** Vercel live link (paste at the top of this README once deployed), 2 to 3 minute voice walkthrough link, and your personal time-spent entry below.
+- **Device and asset gaps:** Confirmed mobile auto-scroll behavior after Zubair tested on a phone and caught the off-screen conflict banner bug (`77b7dc8`). Full cross-device iOS/Android checks remain helpful. No PNG `apple-touch-icon` or `og:image` preview image is added yet (only `favicon.svg`).
+- **Pending submission items:** 2 to 3 minute voice walkthrough link and your personal time-spent entry below.
 
 ## Time spent
 
@@ -146,8 +146,8 @@ What AI was used for:
 - Scaffolding the Vite + React + TypeScript project, adding `@types/node`, `lucide-react`, and self-hosted `@fontsource/bodoni-moda` and `@fontsource/hanken-grotesk`.
 - Writing `src/types/booking.ts`, `src/api/bookingApi.ts`, `src/hooks/useBookingFlow.ts`, `src/utils/formatters.ts`, `src/utils/validation.ts`, and all components in `src/components/`.
 - Designing and iterating on CSS tokens, mobile-native styles, and visual identity in `src/styles/*.css`, `public/favicon.svg`, `index.html`, `privacy.html`, and `terms.html` (moving from an initial teal theme, through cobalt glassmorphism and a 2-color neon/black experiment, to the current light editorial palette with Carbon Black summary anchor, removing the header dividing line and decorative pill badge, adding the interlocking mark, and pairing `Bodoni Moda` with `Hanken Grotesk`). Commit `0ec1b5f` (a `Pinyon Script` experiment) was reverted back to `Bodoni Moda` + `Hanken Grotesk` and `@fontsource/pinyon-script` was removed.
-- Running a temporary headless Chrome verification script across `320px`, `360px`, `768px`, and `1440px` to verify loading, failed load, empty day, slot-just-taken conflict, confirmation receipt, legal pages, fonts, overflow, and keyboard navigation, plus fixing discovered visual issues (skip-link clipping, stale date counts on error, legal list spacing, unselected total wording, and single-line booking reference wrapping).
-- Drafting and updating this README and creating git commits.
+- Running a temporary headless Chrome verification script across `320px`, `360px`, `768px`, and `1440px` to verify loading, failed load, empty day, slot-just-taken conflict, confirmation receipt, legal pages, fonts, overflow, and keyboard navigation, plus fixing discovered visual and mobile UX issues (skip-link clipping, stale date counts on error, legal list spacing, unselected total wording, single-line booking reference wrapping, and post-commit `useEffect` scroll-and-focus with `preventScroll: true` + inline summary alert on mobile errors/conflicts).
+- Drafting and updating this README (including adding the Vercel live link) and creating git commits.
 
 Before submitting, Zubair reviewed the app on phone and desktop, deployed it to Vercel, and recorded the 2 to 3 minute voice walkthrough explaining the code in his own words.
 
