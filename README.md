@@ -134,8 +134,8 @@ Open `src/hooks/useBookingFlow.ts` alongside `src/api/bookingApi.ts` and explain
 
 ## Time spent
 
-- AI-assisted build, visual verification, palette and typography iterations, and README updates: roughly 1 hour total across the session.
-- Personal review, physical phone check, Vercel deploy, and voice recording: update this line before submitting.
+- Roughly 5 to 6 hours total across ideation, planning, design iterations (palette, typography, and header rework), building with AI assistance, real-phone testing, fixing the mobile scroll-to-error bug, and deploying to Vercel.
+- (Voice walkthrough recording time: add if needed before final submission.)
 
 ## AI use declaration
 
